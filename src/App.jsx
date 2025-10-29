@@ -14,6 +14,7 @@ function App() {
       <Route path ='/' element={<Home/>}/>
       <Route path = '/favorates' element= {<Favourate />} />
       <Route path = '/movie/:id' element={<MovieInfo />} />
+      <Route path = '/favorates/movie/:id' element={<MovieInfo />} />
     </Routes>
    </Layout>
   )

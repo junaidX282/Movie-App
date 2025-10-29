@@ -10,7 +10,8 @@ const MovieCard = ({movie }) => {
         <div className="movieCardFooter">
             <div className="movieCardDetails">
                 <h2 className="movieCardTitle">{title}</h2>
-                <p className='movieCardRating'>{vote_average}</p>  //rating
+                <p className='movieCardRating'>{vote_average}</p> 
+                 
             </div>
            <FavoriteButton movie= {movie} />
         </div>

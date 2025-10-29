@@ -1,14 +1,19 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { useReducer } from 'react'
+import { AppContext } from '../context/AppContext'
 
-const Pagination = ({setPage,totalPages, page}) => {
+const Pagination = ({totalPages, page}) => {
 
-    
+    const {dispatch} = useContext(AppContext)
 
     const handleNextPage = ()=>{
-        setPage((prev) => prev + 1)
+        // setPage((prev) => prev + 1)
+        dispatch({type : "NEXT_PAGE"})
     }
     const handlePrevPage = ()=>{
-        setPage((prev) => prev - 1)
+        // setPage((prev) => prev - 1)
+        dispatch({type : "PREV_PAGE"})
+
     }
     
   return (

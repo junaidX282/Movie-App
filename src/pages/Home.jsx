@@ -7,11 +7,14 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import Slider from "../components/Slider";
 import { useFetch } from "../hooks/UseFetch";
+import { AppContext } from "../context/AppContext";
+import { useContext } from "react";
 
 const Home = () => {
 
 
-  const [page, setPage] = useState(1);
+  // const [page, setPage] = useState(1);
+  const {state:{page}} = useContext(AppContext)
   const [data, loading, error] = useFetch("movie/popular", { page: page });
 
   const { results, total_pages } = data;
@@ -36,7 +39,7 @@ const Home = () => {
           </>
         )}
 
-        <Pagination page={page} setPage={setPage} totalPages={total_pages} />
+        <Pagination page={page}  totalPages={total_pages} />
       </Wrapper>
     </main>
   );
